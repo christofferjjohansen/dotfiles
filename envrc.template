@@ -1,0 +1,30 @@
+# {{CONTEXT}} environment — managed by direnv
+# Uncomment and fill in the values you need.
+
+# Claude Code
+# export ANTHROPIC_API_KEY=""
+
+# Postgres (CrystalDBA MCP)
+# export DATABASE_URI="postgresql://user:pass@localhost:5432/dbname"
+
+# Redis
+# export REDIS_URL="redis://localhost:6379/0"
+
+# GitHub
+# export GITHUB_PERSONAL_ACCESS_TOKEN=""
+
+# Sentry
+# export SENTRY_ACCESS_TOKEN=""
+
+# Cloudflare
+# export CLOUDFLARE_API_TOKEN=""
+# export CLOUDFLARE_ACCOUNT_ID=""
+
+# Exa (search)
+# export EXA_API_KEY=""
+
+# Firecrawl (web scraping)
+# export FIRECRAWL_API_KEY=""
+
+# DigitalOcean
+# export DIGITALOCEAN_ACCESS_TOKEN=""
