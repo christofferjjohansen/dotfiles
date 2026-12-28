@@ -166,6 +166,45 @@ autoload -U add-zsh-hook
 add-zsh-hook chpwd set_starship_context
 set_starship_context  # run once on shell start
 
+# ─── Git worktrees (siblings: <repo>-<branch>) ───────────────────
+# wt <branch> [base]   create/check out branch in ../<repo>-<branch> and cd in
+# wta <branch> [base]  same, then start claude there
+# wtcd                 fuzzy-jump between worktrees
+# wtrm [branch]        remove a worktree (current if omitted); deletes branch if merged
+function _wt_main() {
+  git worktree list --porcelain 2>/dev/null | awk '/^worktree /{print substr($0, 10); exit}'
+}
+function wt() {
+  [ -z "$1" ] && { echo "usage: wt <branch> [base]"; return 1; }
+  local main=$(_wt_main)
+  [ -z "$main" ] && { echo "not in a git repo"; return 1; }
+  local dir="${main}-${1//\//-}"
+  if git show-ref --verify --quiet "refs/heads/$1"; then
+    git worktree add "$dir" "$1" || return 1
+  else
+    git worktree add -b "$1" "$dir" "${2:-HEAD}" || return 1
+  fi
+  cd "$dir"
+}
+function wta() { wt "$@" && claude; }
+function wtcd() {
+  local dir=$(git worktree list 2>/dev/null | fzf --height 40% --reverse | awk '{print $1}')
+  [ -n "$dir" ] && cd "$dir"
+}
+function wtrm() {
+  local main=$(_wt_main)
+  [ -z "$main" ] && { echo "not in a git repo"; return 1; }
+  local dir
+  if [ -n "$1" ]; then dir="${main}-${1//\//-}"; else dir=$(git rev-parse --show-toplevel); fi
+  [ "$dir" = "$main" ] && { echo "refusing to remove the main worktree"; return 1; }
+  local branch=$(git -C "$dir" branch --show-current)
+  [[ "$PWD" == "$dir"* ]] && cd "$main"
+  git -C "$main" worktree remove "$dir" || return 1
+  if [ -n "$branch" ]; then
+    git -C "$main" branch -d "$branch" 2>/dev/null || echo "kept branch $branch (not merged)"
+  fi
+}
+
 # ─── Starship prompt ─────────────────────────────────────────────
 eval "$(starship init zsh)"
 

@@ -43,8 +43,8 @@ step()    { printf "\n\033[1;37m── %s ──\033[0m\n" "$1"; }
 link_file() {
   local src="$1" dst="$2"
   if [ -L "$dst" ]; then
-    # Already a symlink — update it
-    ln -sf "$src" "$dst"
+    # Already a symlink — update it (-n: don't descend into a linked directory)
+    ln -sfn "$src" "$dst"
     success "linked $dst"
   elif [ -f "$dst" ]; then
     warn "$dst exists (not a symlink). Backing up to ${dst}.bak"
@@ -218,6 +218,27 @@ if [ "$SKIP_CLAUDE" = false ]; then
     success "uipro-cli installed"
   else
     warn "npm not found, skipping uipro-cli"
+  fi
+
+  # Agent skills — installed from GitHub via the skills CLI (lock: ~/.agents/.skill-lock.json)
+  if command -v npx &>/dev/null; then
+    info "Installing agent skills..."
+    SKILL_AGENTS=(claude-code opencode kimi-code-cli)
+    npx -y skills@latest add mattpocock/skills -g -y -a "${SKILL_AGENTS[@]}" -s \
+      codebase-design domain-modeling grill-with-docs grilling improve-codebase-architecture \
+      prototype retro tdd to-spec to-tickets triage wait-what wayfinder writing-for-agents \
+      || warn "mattpocock/skills install failed"
+    npx -y skills@latest add vercel-labs/skills -g -y -a "${SKILL_AGENTS[@]}" -s find-skills \
+      || warn "vercel-labs/skills install failed"
+    success "Agent skills installed"
+  else
+    warn "npx not found, skipping agent skills"
+  fi
+
+  # hunk ships its own review skill
+  if command -v brew &>/dev/null && [ -d "$(brew --prefix)/opt/hunk/libexec/skills/hunk-review" ]; then
+    mkdir -p "$HOME/.claude/skills"
+    link_file "$(brew --prefix)/opt/hunk/libexec/skills/hunk-review" "$HOME/.claude/skills/hunk-review"
   fi
 
   success "Claude Code configured"

@@ -31,11 +31,11 @@ Other flags:
 
 **Shell**: zsh + zinit + starship (Catppuccin Mocha theme)
 
-**CLI tools**: bat, btop, dap, direnv, eza, fd, fzf, gh, git-delta, httpie, lazygit, mise, ripgrep, zoxide
+**CLI tools**: bat, btop, dap, direnv, eza, fd, fzf, gh, git-delta, herdr, httpie, hunk, lazygit, mise, ripgrep, zoxide
 
-**Git**: delta diffs, Personal/Work identity via `includeIf`
+**Git**: delta diffs, Personal/Work identity via `includeIf`, worktree helpers (`wt`, `wta`, `wtcd`, `wtrm`) using sibling `<repo>-<branch>` dirs
 
-**Claude Code**: 9 MCP servers, safety hooks, custom slash commands (/lint, /architecture, /nextjs), UI UX Pro Max skill
+**Claude Code**: 9 MCP servers, safety hooks, custom slash commands (/lint, /architecture, /nextjs), UI UX Pro Max skill, agent skills from mattpocock/skills + vercel-labs/skills (also linked for opencode and kimi-code)
 
 ## Structure
 
