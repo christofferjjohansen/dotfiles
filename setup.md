@@ -237,7 +237,7 @@ Both hooks log blocked attempts to `~/.claude/hooks-logs/` as daily JSONL files 
   git/gitconfig                   # -> ~/.gitconfig
   git/gitconfig-personal          # -> ~/.gitconfig-personal
   git/gitconfig-work              # -> ~/.gitconfig-work
-  claude/settings.json            # -> ~/.claude/settings.json
+  claude/settings.json            # copied to ~/.claude/settings.json (per-machine context added there)
   claude/settings.local.json      # -> ~/.claude/settings.local.json
   claude/hooks/                   # -> ~/.claude/hooks/
   claude/commands/                # -> ~/.claude/commands/

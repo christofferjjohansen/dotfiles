@@ -184,7 +184,13 @@ if [ "$SKIP_CLAUDE" = false ]; then
 
   # Settings
   mkdir -p "$HOME/.claude"
-  link_file "$DOTFILES_DIR/claude/settings.json" "$HOME/.claude/settings.json"
+  # Copied, not linked: each machine adds its own project context (autoMode.environment)
+  if [ -e "$HOME/.claude/settings.json" ]; then
+    success "$HOME/.claude/settings.json exists, leaving it alone"
+  else
+    cp "$DOTFILES_DIR/claude/settings.json" "$HOME/.claude/settings.json"
+    success "copied $HOME/.claude/settings.json"
+  fi
   link_file "$DOTFILES_DIR/claude/settings.local.json" "$HOME/.claude/settings.local.json"
 
   # Global agent instructions — one canonical AGENTS.md, symlinked under both conventions

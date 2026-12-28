@@ -53,7 +53,7 @@ dotfiles/
     gitconfig-personal  # -> ~/.gitconfig-personal
     gitconfig-work      # -> ~/.gitconfig-work
   claude/
-    settings.json       # -> ~/.claude/settings.json
+    settings.json       # copied to ~/.claude/settings.json (add per-machine context there)
     settings.local.json # -> ~/.claude/settings.local.json
     AGENTS.md           # -> ~/.claude/CLAUDE.md + ~/AGENTS.md (global agent instructions)
     hooks/              # -> ~/.claude/hooks/

@@ -58,28 +58,17 @@
     ],
     "soft_deny": [
       "$defaults",
-      "Bash(wrangler deploy:*) — deploys to Cloudflare production Workers (heyfinn.app, my.heyfinn.app, dotcomwastaken.io) are publishing; confirm first",
+      "Bash(wrangler deploy:*) — deploys to Cloudflare production Workers are publishing; confirm first",
       "Bash(flyctl deploy:*) — production deploy to Fly.io; confirm first",
       "Bash(mise exec -- flyctl deploy:*) — production deploy to Fly.io; confirm first",
       "Bash(mise exec -- wrangler deploy:*) — Cloudflare production deploy; confirm first"
     ],
     "environment": [
-      "### Org-wide",
-      "**Organization**: dotcomwastaken (solo dev) — work lives in ~/Documents/DCWT: `finn` (budgeting app, npm workspaces monorepo) and `brand` (Astro brand site, pnpm); personal projects in ~/Documents/Personal",
-      "**Source control**: GitHub org dotcomwastaken — repos dotcomwastaken/finn and dotcomwastaken/brand (both private) and their origin remotes. Work lands on main by push; never force-push main",
-      "**Cloud providers**: Fly.io (finn-api, finn-demo API apps), Cloudflare Workers (finn-web, finn-marketing, finn-demo-web, the brand Worker), Neon Postgres (prod and demo branches), Inngest (prod and demo environments), Clerk, Stripe, Plaid, Twilio, OpenRouter, Sentry, Cloudflare R2",
-      "**Secrets management**: Infisical (Finn project; syncs to Fly and GitHub repo secrets) and folder-scoped direnv files (git-ignored). Never commit secrets, .env/direnv files, or credentials; never run `<cli> login` — auth is env-only",
-      "**CI/CD deploy targets**: GitHub Actions on green main deploy finn-api to Fly (bluegreen) and finn-web/finn-marketing to Cloudflare; brand deploys to dotcomwastaken.io via wrangler",
-      "**Trusted internal domains**: heyfinn.app, www.heyfinn.app, my.heyfinn.app, finn-api.fly.dev, demo.heyfinn.app, dotcomwastaken.io, brand.shiny-bread-5ac6.workers.dev, localhost dev servers",
-      "**Internal package registry**: public npm; the org publishes @dcwt/drift, @dcwt/semantic-lint and @dcwt/flow-lab from sibling repos in ~/Documents/DCWT",
-      "**Sensitive data locations & audiences**: Finn production and demo databases hold real users' financial data and phone numbers — never query, export or paste them without the user; direnv/.env files hold credentials",
-      "**Sensitive remote targets**: finn-api.fly.dev, my.heyfinn.app, heyfinn.app, dotcomwastaken.io, the Neon prod and demo branches, Inngest prod, Stripe live mode, and anything named prod/production as a whole word or name segment",
-      "**Protected deployment environments**: Fly apps finn-api and finn-demo, Cloudflare Workers finn-web/finn-marketing/finn-demo-web and the brand Worker — deploys there are publishing",
+      "$defaults",
+      "**Secrets management**: folder-scoped direnv files (git-ignored). Never commit secrets, .env/direnv files, or credentials",
+      "**Sensitive remote targets**: production databases, live-mode payment providers, and anything named prod/production as a whole word or name segment",
       "**Host containment**: none — an ordinary macOS developer machine with open internet; local Postgres/TestContainers via OrbStack Docker is disposable and safe",
-      "### User-specific",
-      "**Primary use of Claude Code**: software development on Finn (TypeScript monorepo: Hono API, TanStack Start web, Astro marketing, Drizzle) and the brand site",
-      "**Trusted repos**: ~/Documents/DCWT/finn, ~/Documents/DCWT/brand and sibling DCWT repos (drift, semantic-lint, flow-lab, team) — confidential material is fine to commit to these private repos; secrets never are",
-      "**Org-specific CLIs**: flyctl, wrangler, sentry-cli, stripe (pinned via mise in finn), infisical, neonctl, gh, direnv — read-only use is routine; deploys, secret writes and prod DB access need confirmation"
+      "Add machine- or project-specific context (orgs, repos, domains, deploy targets) to ~/.claude/settings.json on each machine, not here"
     ]
   }
 }
