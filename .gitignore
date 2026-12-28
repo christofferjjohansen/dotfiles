@@ -1,2 +1,19 @@
 *.bak
 .DS_Store
+
+# ─── Secrets safety net ──────────────────────────────────────────
+# Secrets live in ~/.zshrc.local and per-project .envrc files (untracked).
+# These rules make sure one never gets committed here by accident.
+.env
+.env.*
+!.env.template
+!.env.example
+!.env.sample
+.envrc
+*.pem
+*.key
+id_rsa
+id_ed25519
+.netrc
+.npmrc
+.pgpass

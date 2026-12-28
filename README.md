@@ -55,6 +55,7 @@ dotfiles/
   claude/
     settings.json       # -> ~/.claude/settings.json
     settings.local.json # -> ~/.claude/settings.local.json
+    AGENTS.md           # -> ~/.claude/CLAUDE.md + ~/AGENTS.md (global agent instructions)
     hooks/              # -> ~/.claude/hooks/
     commands/           # -> ~/.claude/commands/
 ```
@@ -63,7 +64,7 @@ All configs are symlinked — edit them in this repo, changes apply immediately.
 
 ## After Install
 
-1. Fill in API keys in `~/Documents/Personal/.envrc` and `~/Documents/DCWT/.envrc`
+1. Fill in API keys: global/machine secrets in `~/.zshrc.local` (created by bootstrap, never committed), per-context ones in `~/Documents/Personal/.envrc` and `~/Documents/DCWT/.envrc`
 2. Update work email in `~/.gitconfig-work`
 3. Run `gh auth login`
 4. Open a new terminal

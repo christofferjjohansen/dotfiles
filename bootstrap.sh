@@ -75,10 +75,10 @@ if [ "$LINK_ONLY" = false ]; then
   step "Packages"
   if [ "$SKIP_CASKS" = true ]; then
     info "Installing formulae only (--no-casks)..."
-    brew bundle --file="$DOTFILES_DIR/Brewfile" --no-lock --formula
+    brew bundle --file="$DOTFILES_DIR/Brewfile" --formula
   else
     info "Installing formulae + casks..."
-    brew bundle --file="$DOTFILES_DIR/Brewfile" --no-lock
+    brew bundle --file="$DOTFILES_DIR/Brewfile"
   fi
   success "Packages installed"
 fi
@@ -105,6 +105,26 @@ link_file "$DOTFILES_DIR/shell/zshrc" "$HOME/.zshrc"
 mkdir -p "$HOME/.config"
 link_file "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
 
+mkdir -p "$HOME/.config/ghostty"
+link_file "$DOTFILES_DIR/config/ghostty/config" "$HOME/.config/ghostty/config"
+
+# Local overrides for secrets / machine-specific env (untracked, private)
+if [ ! -f "$HOME/.zshrc.local" ]; then
+  cat > "$HOME/.zshrc.local" <<'EOF'
+# ~/.zshrc.local — untracked machine-specific env (keep chmod 600)
+# Sourced from ~/.zshrc at the end. Never commit or sync this file.
+
+# Example: GLM (Z.AI) backend for Claude Code
+# export ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"
+# export ANTHROPIC_AUTH_TOKEN="your-glm-api-key"
+# export API_TIMEOUT_MS=3000000
+EOF
+  chmod 600 "$HOME/.zshrc.local"
+  success "Created ~/.zshrc.local (600)"
+else
+  success "~/.zshrc.local already exists"
+fi
+
 # ─── 4. Git configs ─────────────────────────────────────────────
 
 step "Git configs"
@@ -130,15 +150,46 @@ for ctx in Personal DCWT; do
   fi
 done
 
-# ─── 6. Claude Code ─────────────────────────────────────────────
+# ─── 6. CLI shims ────────────────────────────────────────────────
+
+step "CLI shims"
+mkdir -p "$HOME/.local/bin"
+
+# VS Code 'code' command (cask doesn't install it)
+VSCODE_BIN="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+if [ -e "$VSCODE_BIN" ]; then
+  ln -sf "$VSCODE_BIN" "$HOME/.local/bin/code"
+  success "linked code -> VS Code CLI"
+else
+  warn "VS Code not installed, skipping code shim"
+fi
+
+# ─── 7. Claude Code ─────────────────────────────────────────────
 
 if [ "$SKIP_CLAUDE" = false ]; then
   step "Claude Code"
+
+  # CLI itself — npm global, lands in /opt/homebrew/bin alongside brew node
+  if [ "$LINK_ONLY" = false ]; then
+    if command -v claude &>/dev/null; then
+      success "claude already installed"
+    elif command -v npm &>/dev/null; then
+      info "Installing Claude Code..."
+      npm install -g @anthropic-ai/claude-code
+      success "Claude Code installed"
+    else
+      warn "npm not found, skipping Claude Code install"
+    fi
+  fi
 
   # Settings
   mkdir -p "$HOME/.claude"
   link_file "$DOTFILES_DIR/claude/settings.json" "$HOME/.claude/settings.json"
   link_file "$DOTFILES_DIR/claude/settings.local.json" "$HOME/.claude/settings.local.json"
+
+  # Global agent instructions — one canonical AGENTS.md, symlinked under both conventions
+  link_file "$DOTFILES_DIR/claude/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+  link_file "$DOTFILES_DIR/claude/AGENTS.md" "$HOME/AGENTS.md"
 
   # Hooks
   mkdir -p "$HOME/.claude/hooks"
@@ -166,7 +217,7 @@ if [ "$SKIP_CLAUDE" = false ]; then
   success "Claude Code configured"
 fi
 
-# ─── 7. Docker images ──��────────────────────────────────────────
+# ─── 8. Docker images ─────────────────────────────────────────────
 
 if [ "$SKIP_DOCKER" = false ] && command -v docker &>/dev/null; then
   step "Docker images"
@@ -179,7 +230,7 @@ elif [ "$SKIP_DOCKER" = false ]; then
   warn "Docker not found. Install OrbStack and re-run, or run: docker pull crystaldba/postgres-mcp && docker pull ghcr.io/github/github-mcp-server"
 fi
 
-# ─── 8. direnv allow ────────────────────────────────────────────
+# ─── 9. direnv allow ────────────────────────────────────────────
 
 step "direnv"
 if command -v direnv &>/dev/null; then

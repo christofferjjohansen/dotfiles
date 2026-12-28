@@ -15,7 +15,6 @@
       "Bash(bun *)",
       "Bash(pnpm *)",
       "Bash(yarn *)",
-      "Bash(mise *)",
       "Bash(dap *)",
 
       "Bash(brew *)",

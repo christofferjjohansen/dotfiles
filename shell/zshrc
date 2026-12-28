@@ -11,6 +11,9 @@ zinit light-mode for \
   zsh-users/zsh-autosuggestions \
   zsh-users/zsh-completions
 
+# Autosuggestion colour (default fg=8 is nearly invisible on Mocha)
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#a6adc8'
+
 # Substring history search (type partial command, then up/down arrow)
 zinit light zsh-users/zsh-history-substring-search
 bindkey '^[[A' history-substring-search-up
@@ -23,6 +26,11 @@ if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
   compinit
 else
   compinit -C
+fi
+
+# LS_COLORS — tinted completion menus (Catppuccin Mocha)
+if command -v vivid &>/dev/null; then
+  export LS_COLORS="$(vivid generate catppuccin-mocha)"
 fi
 
 # Completion styling
@@ -143,18 +151,6 @@ fi
 # Add default key if not already loaded
 ssh-add -l &>/dev/null || ssh-add --apple-use-keychain 2>/dev/null
 
-# ─── Git config (delta as pager) ─────────────────────────────────
-if command -v delta &>/dev/null && ! git config --global core.pager &>/dev/null; then
-  git config --global core.pager delta
-  git config --global interactive.diffFilter 'delta --color-only'
-  git config --global delta.navigate true
-  git config --global delta.dark true
-  git config --global delta.line-numbers true
-  git config --global delta.side-by-side true
-  git config --global merge.conflictstyle diff3
-  git config --global diff.colorMoved default
-fi
-
 # ─── direnv (per-directory env vars) ─────────────────────────────
 eval "$(direnv hook zsh)"
 
@@ -172,3 +168,7 @@ set_starship_context  # run once on shell start
 
 # ─── Starship prompt ─────────────────────────────────────────────
 eval "$(starship init zsh)"
+
+# ─── Local overrides (untracked, machine-specific) ───────────────
+# Secrets and per-machine env live in ~/.zshrc.local — never committed.
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

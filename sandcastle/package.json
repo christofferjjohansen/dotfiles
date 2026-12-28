@@ -1,0 +1,11 @@
+{
+  "name": "afk",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "afk": "./afk.ts"
+  },
+  "dependencies": {
+    "@ai-hero/sandcastle": "0.17.0"
+  }
+}

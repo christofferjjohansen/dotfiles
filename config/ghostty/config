@@ -1,0 +1,26 @@
+# ─── Theme ────────────────────────────────────────────────────────
+# Catppuccin Mocha — matches fzf, bat and starship (see dotfiles)
+theme = catppuccin-mocha
+
+# ─── Font (Nerd Font required for starship/eza icons) ─────────────
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 13
+
+# ─── Cursor & selection ───────────────────────────────────────────
+cursor-color = #f5e0dc
+cursor-text = #1e1e2e
+selection-background = #45475a
+selection-foreground = #cdd6f4
+
+# ─── Behaviour ────────────────────────────────────────────────────
+mouse-hide-while-typing = true
+copy-on-select = true
+macos-option-as-alt = true
+
+# Global quick terminal dropdown (⌘`)
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+
+# ─── Legibility ───────────────────────────────────────────────────
+window-padding-x = 10
+window-padding-y = 6
