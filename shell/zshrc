@@ -158,7 +158,7 @@ eval "$(direnv hook zsh)"
 function set_starship_context() {
   case "$PWD" in
     $HOME/Documents/Personal*) export STARSHIP_CONTEXT="󰠥 personal" ;;
-    $HOME/Documents/DCWT*)     export STARSHIP_CONTEXT=" work" ;;
+    $HOME/Documents/DCWT*)     export STARSHIP_CONTEXT=" work" ;;
     *)                         unset STARSHIP_CONTEXT ;;
   esac
 }
